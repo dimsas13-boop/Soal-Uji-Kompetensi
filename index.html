@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uji Kompetensi BNSP — Refrigerasi & HVAC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --bg2: #0f172a;
+      --surface: #111827;
+      --surface2: #1e2a40;
+      --border: #1e3a5f;
+      --accent: #00c6ff;
+      --accent2: #0072ff;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --hvac: #00c6ff;
+      --ref: #a78bfa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED BG ── */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0,198,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,198,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0,114,255,.12) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(167,139,250,.1) 0%, transparent 60%);
+    }
+
+    /* ── LAYOUT ── */
+    .app { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,15,30,.8);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .logo-text { font-weight: 800; font-size: 15px; letter-spacing: -.3px; }
+    .logo-text span { color: var(--accent); }
+    .logo-sub { font-size: 11px; color: var(--text-muted); font-family: 'Space Mono', monospace; }
+    .bnsp-badge {
+      margin-left: auto;
+      background: linear-gradient(135deg, #1e3a5f, #0f2040);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 10px;
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .5px;
+    }
+
+    /* ── PAGES ── */
+    .page { display: none; flex-direction: column; flex: 1; }
+    .page.active { display: flex; }
+
+    /* ── HOME PAGE ── */
+    #page-home {
+      align-items: center; justify-content: center;
+      padding: 32px 20px; gap: 40px; min-height: calc(100vh - 68px);
+    }
+    .home-hero { text-align: center; max-width: 560px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0,198,255,.1); border: 1px solid rgba(0,198,255,.3);
+      border-radius: 100px; padding: 5px 14px; margin-bottom: 20px;
+      font-size: 12px; color: var(--accent); font-weight: 600;
+      font-family: 'Space Mono', monospace; letter-spacing: .3px;
+    }
+    .hero-tag::before { content: '●'; font-size: 8px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+    h1 { font-size: clamp(28px, 6vw, 48px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--ref)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { font-size: 15px; color: var(--text-dim); line-height: 1.7; margin-bottom: 10px; }
+    .hero-stats {
+      display: flex; align-items: center; justify-content: center; gap: 24px;
+      margin: 20px 0; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 800; font-family: 'Space Mono', monospace; color: var(--accent); }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .stat-div { width: 1px; height: 40px; background: var(--border); }
+
+    /* CARDS */
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 640px; }
+    @media(max-width:520px){ .card-grid { grid-template-columns: 1fr; } }
+
+    .materi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      cursor: pointer; transition: all .25s;
+      position: relative; overflow: hidden;
+      text-align: left;
+    }
+    .materi-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(255,255,255,.03));
+      pointer-events: none;
+    }
+    .materi-card:hover { transform: translateY(-4px); border-color: var(--card-color, var(--accent)); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+    .materi-card.hvac { --card-color: var(--hvac); }
+    .materi-card.ref  { --card-color: var(--ref); }
+    .materi-card:hover .card-icon { box-shadow: 0 0 24px var(--card-color); }
+
+    .card-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 14px;
+      transition: box-shadow .25s;
+    }
+    .hvac .card-icon { background: linear-gradient(135deg,rgba(0,198,255,.2),rgba(0,114,255,.2)); }
+    .ref  .card-icon { background: linear-gradient(135deg,rgba(167,139,250,.2),rgba(236,72,153,.2)); }
+
+    .card-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .hvac .card-title { color: var(--hvac); }
+    .ref  .card-title { color: var(--ref); }
+    .card-sub  { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+    .card-meta {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 10px; font-family: 'Space Mono', monospace;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      border-radius: 4px; padding: 3px 7px; color: var(--text-dim);
+    }
+    .card-arrow {
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      font-size: 20px; color: var(--text-muted); transition: all .25s;
+    }
+    .materi-card:hover .card-arrow { color: var(--card-color); transform: translateY(-50%) translateX(4px); }
+
+    /* ── QUIZ PAGE ── */
+    #page-quiz { padding: 0; }
+
+    .quiz-topbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 68px; z-index: 50;
+    }
+    .back-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--text-dim); border-radius: 8px; padding: 6px 12px;
+      font-size: 13px; cursor: pointer; transition: all .2s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .quiz-meta { flex: 1; }
+    .quiz-subject { font-size: 13px; font-weight: 700; }
+    .quiz-progress-text { font-size: 11px; color: var(--text-muted); font-family: 'Space Mono', monospace; }
+
+    .timer-box {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.3);
+      border-radius: 8px; padding: 6px 12px;
+      font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700;
+      color: var(--gold);
+    }
+    .timer-box.warning { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.4); color: var(--red); animation: shake .4s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)} }
+
+    .progress-bar-wrap {
+      height: 3px; background: var(--surface2);
+    }
+    .progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width .4s ease; border-radius: 0 2px 2px 0;
+    }
+
+    .quiz-body { padding: 20px; max-width: 760px; margin: 0 auto; width: 100%; }
+
+    .q-number {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--text-muted); margin-bottom: 10px; letter-spacing: .5px;
+    }
+    .q-text {
+      font-size: 17px; font-weight: 600; line-height: 1.6;
+      margin-bottom: 24px; color: var(--text);
+    }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      cursor: pointer; transition: all .2s;
+      display: flex; align-items: flex-start; gap: 12px;
+      text-align: left; width: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text); font-size: 14px; line-height: 1.5;
+    }
+    .option:hover:not(.disabled) { border-color: var(--accent); background: rgba(0,198,255,.05); }
+    .option.selected { border-color: var(--accent2); background: rgba(0,114,255,.1); }
+    .option.correct  { border-color: var(--green)!important; background: rgba(16,185,129,.1)!important; }
+    .option.wrong    { border-color: var(--red)!important; background: rgba(239,68,68,.1)!important; }
+    .option.disabled { cursor: default; }
+
+    .opt-letter {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border-radius: 8px; background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      font-family: 'Space Mono', monospace; color: var(--text-dim);
+      transition: all .2s;
+    }
+    .option.selected .opt-letter { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+    .option.correct  .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
+    .option.wrong    .opt-letter { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .pembahasan-box {
+      margin-top: 16px; padding: 14px 16px;
+      background: rgba(16,185,129,.08);
+      border: 1px solid rgba(16,185,129,.25);
+      border-radius: 10px; font-size: 13px;
+      color: var(--text-dim); line-height: 1.6;
+      display: none; animation: fadeIn .3s;
+    }
+    .pembahasan-box.visible { display: block; }
+    .pembahasan-box strong { color: var(--green); }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)} }
+
+    .quiz-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+    .quiz-feedback {
+      font-size: 14px; font-weight: 600;
+      flex: 1; text-align: center;
+    }
+    .quiz-feedback.correct { color: var(--green); }
+    .quiz-feedback.wrong   { color: var(--red); }
+
+    .btn {
+      padding: 11px 22px; border-radius: 10px; border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all .2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #fff; box-shadow: 0 4px 15px rgba(0,198,255,.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,198,255,.35); }
+    .btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text-dim); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); color: var(--text); }
+
+    /* ── RESULT PAGE ── */
+    #page-result { padding: 0; }
+    .result-body { padding: 28px 20px; max-width: 760px; margin: 0 auto; width: 100%; }
+
+    .result-hero {
+      text-align: center; margin-bottom: 32px; padding: 32px 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; position: relative; overflow: hidden;
+    }
+    .result-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,198,255,.08) 0%, transparent 70%);
+    }
+    .result-emoji { font-size: 64px; margin-bottom: 12px; display: block; animation: pop .5s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes pop { from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1} }
+
+    .result-grade {
+      font-size: 72px; font-weight: 800;
+      font-family: 'Space Mono', monospace;
+      line-height: 1; margin-bottom: 6px;
+    }
+    .result-grade.lulus   { color: var(--green); text-shadow: 0 0 40px rgba(16,185,129,.4); }
+    .result-grade.belum   { color: var(--gold); text-shadow: 0 0 40px rgba(245,158,11,.4); }
+    .result-grade.gagal   { color: var(--red); text-shadow: 0 0 40px rgba(239,68,68,.4); }
+
+    .result-label { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; font-family: 'Space Mono', monospace; }
+    .result-status {
+      display: inline-block; padding: 6px 18px; border-radius: 100px;
+      font-size: 13px; font-weight: 700; letter-spacing: .5px; margin-bottom: 20px;
+    }
+    .result-status.lulus { background: rgba(16,185,129,.15); color: var(--green); border: 1px solid rgba(16,185,129,.3); }
+    .result-status.belum { background: rgba(245,158,11,.15); color: var(--gold); border: 1px solid rgba(245,158,11,.3); }
+    .result-status.gagal { background: rgba(239,68,68,.15); color: var(--red); border: 1px solid rgba(239,68,68,.3); }
+
+    .result-stats-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+      margin-bottom: 28px;
+    }
+    .rstat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; text-align: center;
+    }
+    .rstat-num { font-size: 28px; font-weight: 800; font-family: 'Space Mono', monospace; }
+    .rstat-num.green { color: var(--green); }
+    .rstat-num.red   { color: var(--red); }
+    .rstat-num.blue  { color: var(--accent); }
+    .rstat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Review section */
+    .review-title {
+      font-size: 16px; font-weight: 800; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .review-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+    .review-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .review-item.correct { border-color: rgba(16,185,129,.3); }
+    .review-item.wrong   { border-color: rgba(239,68,68,.3); }
+
+    .review-badge {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .review-item.correct .review-badge { background: rgba(16,185,129,.2); color: var(--green); }
+    .review-item.wrong   .review-badge { background: rgba(239,68,68,.2); color: var(--red); }
+
+    .review-content { flex: 1; }
+    .review-q  { font-size: 13px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+    .review-answers { display: flex; flex-direction: column; gap: 3px; }
+    .review-ans { font-size: 12px; color: var(--text-muted); }
+    .review-ans.your { color: var(--red); }
+    .review-ans.correct-ans { color: var(--green); }
+    .review-exp { font-size: 11px; color: var(--text-muted); margin-top: 6px; font-style: italic; line-height: 1.5; }
+
+    .result-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+
+    /* Progress ring */
+    .ring-container { position: relative; width: 120px; height: 120px; margin: 0 auto 16px; }
+    .ring-svg { transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: var(--surface2); stroke-width: 8; }
+    .ring-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+    .ring-text {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .ring-pct { font-size: 22px; font-weight: 800; font-family: 'Space Mono', monospace; }
+    .ring-lbl { font-size: 10px; color: var(--text-muted); }
+
+    /* Responsive */
+    @media(max-width:480px) {
+      .quiz-topbar { flex-wrap: wrap; }
+      .result-stats-grid { grid-template-columns: repeat(3,1fr); }
+      .q-text { font-size: 15px; }
+      .result-grade { font-size: 56px; }
+    }
+
+    /* Confetti */
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+    .cf { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: fall linear forwards; }
+    @keyframes fall {
+      0%  { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100%{ transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .skeleton { animation: shimmer 1.5s infinite; background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%); background-size: 200%; border-radius: 8px; }
+    @keyframes shimmer { 0%{background-position:200%}100%{background-position:-200%} }
+
+    /* Slide animation */
+    .slide-in { animation: slideIn .3s ease both; }
+    @keyframes slideIn { from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)} }
+  </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header>
+    <div class="logo">❄️</div>
+    <div>
+      <div class="logo-text"><span>Uji</span>Kompetensi</div>
+      <div class="logo-sub">LSK Refrigerasi & HVAC</div>
+    </div>
+    <div class="bnsp-badge">BNSP</div>
+  </header>
+
+  <!-- PAGE: HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-tag">Platform Latihan Resmi SKKNI</div>
+      <h1>Siap Uji<br/><em>Kompetensi?</em></h1>
+      <p class="hero-desc">Latihan soal acak berbasis bank soal resmi BNSP. Pilih bidang kompetensi yang ingin diuji.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">30</div><div class="stat-label">Soal Acak</div></div>
+        <div class="stat-div"></div>
+        <div class="stat"><div class="stat-num">45'</div><div class="stat-label">Waktu Ujian</div></div>
+        <div class="stat-div"></div>
+        <div class="stat"><div class="stat-num">70%</div><div class="stat-label">Passing Grade</div></div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <button class="materi-card hvac" onclick="startQuiz('hvac')">
+        <div class="card-icon">🌬️</div>
+        <div class="card-title">Mekanik HVAC</div>
+        <div class="card-sub">Heating, Ventilation & Air Conditioning — Sistem tata udara gedung komersial</div>
+        <div class="card-meta">
+          <span class="chip">KKNI III</span>
+          <span class="chip">F.43SNS00</span>
+          <span class="chip">53 Soal</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+
+      <button class="materi-card ref" onclick="startQuiz('refrigerasi')">
+        <div class="card-icon">🧊</div>
+        <div class="card-title">Teknisi Refrigerasi</div>
+        <div class="card-sub">Refrigerasi Domestik — Kulkas, AC rumah tangga & sistem pendingin skala kecil</div>
+        <div class="card-meta">
+          <span class="chip">KKNI III</span>
+          <span class="chip">C.28LOG</span>
+          <span class="chip">51 Soal</span>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE: QUIZ -->
+  <div class="page" id="page-quiz">
+    <div class="quiz-topbar">
+      <button class="back-btn" onclick="confirmBack()">← Keluar</button>
+      <div class="quiz-meta">
+        <div class="quiz-subject" id="quiz-subject-label">—</div>
+        <div class="quiz-progress-text" id="quiz-progress-text">Soal 1 dari 30</div>
+      </div>
+      <div class="timer-box" id="timer-box">
+        <span>⏱</span><span id="timer-display">45:00</span>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="q-number" id="q-number">SOAL 01</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="pembahasan-box" id="pembahasan-box"><strong>💡 Pembahasan:</strong> <span id="pembahasan-text"></span></div>
+      <div class="quiz-nav">
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: RESULT -->
+  <div class="page" id="page-result">
+    <div class="result-body">
+      <div class="result-hero">
+        <span class="result-emoji" id="result-emoji">🎉</span>
+        <div class="ring-container">
+          <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+          </svg>
+          <div class="ring-text">
+            <div class="ring-pct" id="ring-pct">0%</div>
+            <div class="ring-lbl">Skor</div>
+          </div>
+        </div>
+        <div class="result-grade" id="result-grade">—</div>
+        <div class="result-label" id="result-label">nilai akhir</div>
+        <div class="result-status" id="result-status">—</div>
+        <div style="font-size:13px;color:var(--text-muted)" id="result-materi-label"></div>
+      </div>
+
+      <div class="result-stats-grid">
+        <div class="rstat">
+          <div class="rstat-num green" id="res-benar">0</div>
+          <div class="rstat-label">✅ Benar</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-num red" id="res-salah">0</div>
+          <div class="rstat-label">❌ Salah</div>
+        </div>
+        <div class="rstat">
+          <div class="rstat-num blue" id="res-waktu">—</div>
+          <div class="rstat-label">⏱ Waktu</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="retryQuiz()">🔄 Ulangi dengan Soal Baru</button>
+        <button class="btn btn-ghost" onclick="goHome()">🏠 Pilih Materi Lain</button>
+      </div>
+
+      <div class="review-title">📋 Pembahasan Lengkap <span style="font-size:13px;color:var(--text-muted);font-weight:400">(klik untuk baca)</span></div>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+const soalHVAC = [
+  {
+    id: 1,
+    soal: "Kepanjangan dari HVAC adalah...",
+    options: [
+      "Heating, Ventilation, and Air Conditioning",
+      "Humidity, Ventilation, and Airflow Control",
+      "Heating, Volume, and Air Circulation",
+      "Hot, Ventilated, and Air Cooled"
+    ],
+    jawaban: 0,
+    pembahasan: "HVAC adalah singkatan dari Heating (Pemanasan), Ventilation (Ventilasi), dan Air Conditioning (Pengkondisian Udara)."
+  },
+  {
+    id: 2,
+    soal: "Komponen yang berfungsi mendistribusikan udara terkondisi ke seluruh ruangan disebut...",
+    options: ["Chiller", "Duct (saluran udara)", "Kompresor", "Cooling Tower"],
+    jawaban: 1,
+    pembahasan: "Duct atau saluran udara adalah jaringan pipa/saluran yang mendistribusikan udara dari AHU ke seluruh ruangan."
+  },
+  {
+    id: 3,
+    soal: "Apa fungsi AHU (Air Handling Unit) dalam sistem HVAC sentral?",
+    options: [
+      "Mendinginkan air sirkulasi chiller",
+      "Mengolah dan mengkondisikan udara lalu mendistribusikannya melalui duct",
+      "Memompa refrigeran ke evaporator",
+      "Membuang panas ke atmosfer"
+    ],
+    jawaban: 1,
+    pembahasan: "AHU bertugas mengolah udara (mendinginkan, memanaskan, memfilter, humidifikasi) dan mendistribusikannya ke ruangan melalui sistem duct."
+  },
+  {
+    id: 4,
+    soal: "Alat yang digunakan untuk mengukur kecepatan aliran udara di grille/duct adalah...",
+    options: ["Manifold Gauge", "Psychrometer", "Anemometer", "Multimeter"],
+    jawaban: 2,
+    pembahasan: "Anemometer mengukur kecepatan angin/aliran udara. Dalam HVAC digunakan untuk memverifikasi airflow di setiap outlet udara."
+  },
+  {
+    id: 5,
+    soal: "Sistem HVAC yang menggunakan satu unit outdoor untuk melayani banyak unit indoor dengan teknologi pengaturan aliran refrigeran variabel disebut...",
+    options: ["Split System", "Chiller System", "VRF/VRV System", "Window AC"],
+    jawaban: 2,
+    pembahasan: "VRF (Variable Refrigerant Flow) atau VRV (Variable Refrigerant Volume) memungkinkan satu outdoor unit melayani banyak indoor unit dengan efisiensi tinggi."
+  },
+  {
+    id: 6,
+    soal: "Proses TAB dalam sistem HVAC merupakan singkatan dari...",
+    options: [
+      "Testing, Adjusting, and Balancing",
+      "Temperature, Airflow, and Balance",
+      "Technical Audit and Benchmarking",
+      "Thermal Air Boost"
+    ],
+    jawaban: 0,
+    pembahasan: "TAB (Testing, Adjusting, and Balancing) adalah proses pengujian dan penyeimbangan distribusi udara agar sesuai dengan desain sistem."
+  },
+  {
+    id: 7,
+    soal: "FCU (Fan Coil Unit) dalam sistem HVAC sentral bekerja dengan cara...",
+    options: [
+      "Mendinginkan refrigeran secara langsung dari kompresor",
+      "Menerima air dingin dari chiller dan menggunakannya untuk mendinginkan udara ruangan",
+      "Memompa air dingin ke cooling tower",
+      "Mengontrol tekanan refrigeran pada sistem VRF"
+    ],
+    jawaban: 1,
+    pembahasan: "FCU adalah unit pendingin lokal yang menggunakan coil yang dialiri chilled water dari chiller untuk mendinginkan udara yang ditiup fan."
+  },
+  {
+    id: 8,
+    soal: "Apa fungsi damper dalam sistem duct HVAC?",
+    options: [
+      "Menyaring debu dari udara sirkulasi",
+      "Membuang kelembaban berlebih dari udara",
+      "Mengatur volume aliran udara di dalam duct",
+      "Mendinginkan udara sebelum masuk ke ruangan"
+    ],
+    jawaban: 2,
+    pembahasan: "Damper adalah komponen mekanis dalam duct yang bisa dibuka/tutup sebagian untuk mengatur volume aliran udara ke setiap zona/ruangan."
+  },
+  {
+    id: 9,
+    soal: "Berapa nilai vakum yang harus dicapai sebelum pengisian refrigeran pada sistem HVAC?",
+    options: [
+      "Di bawah 500 mikron Hg",
+      "Di bawah 2000 mikron Hg",
+      "Di atas 760 mmHg",
+      "Tepat 0 Bar"
+    ],
+    jawaban: 0,
+    pembahasan: "Vakum di bawah 500 mikron Hg memastikan sistem benar-benar bebas dari udara dan uap air yang dapat merusak sistem."
+  },
+  {
+    id: 10,
+    soal: "Prinsip kerja cooling tower adalah...",
+    options: [
+      "Mendinginkan air menggunakan refrigeran dalam siklus tertutup",
+      "Membuang panas kondensor ke atmosfer melalui proses evaporasi air",
+      "Mengkondisikan udara segar dari luar sebelum masuk gedung",
+      "Menyimpan air dingin sebagai cadangan sistem chiller"
+    ],
+    jawaban: 1,
+    pembahasan: "Cooling tower mengeluarkan panas dari air kondensor dengan cara mengevaporasikan sebagian air ke udara, sehingga suhu air turun."
+  },
+  {
+    id: 11,
+    soal: "Dokumen teknis yang wajib dibaca mekanik HVAC sebelum melakukan instalasi adalah...",
+    options: [
+      "Hanya brosur produk",
+      "Gambar teknis mekanikal (mechanical drawing) dan shop drawing",
+      "Hanya manual pengguna (user manual)",
+      "Tidak ada dokumen yang perlu dibaca"
+    ],
+    jawaban: 1,
+    pembahasan: "Mechanical drawing dan shop drawing memuat detail lokasi pemasangan, rute pipa/duct, spesifikasi teknis, dan semua informasi yang dibutuhkan untuk instalasi yang benar."
+  },
+  {
+    id: 12,
+    soal: "Sistem HVAC yang paling umum digunakan untuk gedung bertingkat tinggi (high-rise building) adalah...",
+    options: [
+      "Window AC",
+      "Split AC biasa",
+      "Chiller System dengan AHU dan FCU",
+      "Portable AC"
+    ],
+    jawaban: 2,
+    pembahasan: "Sistem chiller dengan AHU dan FCU digunakan untuk gedung besar karena kapasitasnya besar, efisien secara energi, dan mudah dikontrol secara terpusat."
+  },
+  {
+    id: 13,
+    soal: "Apa yang dimaksud dengan IAQ (Indoor Air Quality)?",
+    options: [
+      "Indeks efisiensi energi sistem AC",
+      "Kualitas udara di dalam ruangan yang berpengaruh pada kesehatan dan kenyamanan penghuni",
+      "Standar kapasitas pendinginan sistem HVAC",
+      "Rasio udara segar terhadap udara sirkulasi"
+    ],
+    jawaban: 1,
+    pembahasan: "IAQ (Indoor Air Quality) adalah ukuran kualitas udara di dalam dan sekitar bangunan yang berkaitan dengan kesehatan, kenyamanan, dan produktivitas penghuni."
+  },
+  {
+    id: 14,
+    soal: "Komponen chiller yang bertugas memindahkan panas dari air sirkulasi ke refrigeran disebut...",
+    options: ["Kondensor", "Evaporator chiller / cooler", "Cooling tower", "Expansion valve"],
+    jawaban: 1,
+    pembahasan: "Evaporator pada chiller (juga disebut cooler) menyerap panas dari air sirkulasi, mendinginkan air tersebut, sebelum air dingin dipompa ke AHU/FCU."
+  },
+  {
+    id: 15,
+    soal: "Refrigeran yang banyak digunakan pada sistem AC komersial modern (menggantikan R-22) adalah...",
+    options: ["R-12", "R-22", "R-410A", "R-11"],
+    jawaban: 2,
+    pembahasan: "R-410A adalah refrigeran HFC yang tidak merusak lapisan ozon (ODP=0), menjadi pengganti utama R-22 pada sistem AC modern dengan efisiensi lebih tinggi."
+  },
+  {
+    id: 16,
+    soal: "Apa risiko utama jika sistem duct tidak diinsulasi dengan baik?",
+    options: [
+      "Duct menjadi terlalu kuat dan susah dibengkokkan",
+      "Terjadi kondensasi (berkeringat) pada permukaan duct dan kehilangan energi pendinginan",
+      "Udara yang keluar terlalu dingin",
+      "Fan motor bekerja lebih efisien"
+    ],
+    jawaban: 1,
+    pembahasan: "Tanpa insulasi memadai, duct yang membawa udara dingin akan berkeringat (kondensasi) dan kehilangan energi ke lingkungan, mengurangi efisiensi sistem."
+  },
+  {
+    id: 17,
+    soal: "Proses pengujian tekanan pada sistem pipa refrigeran setelah instalasi menggunakan...",
+    options: [
+      "Refrigeran langsung",
+      "Gas nitrogen kering (dry nitrogen)",
+      "Udara kompressor biasa",
+      "Air bersih"
+    ],
+    jawaban: 1,
+    pembahasan: "Pressure test menggunakan nitrogen kering karena nitrogen inert (tidak bereaksi), tidak mengandung uap air, dan tidak merusak sistem jika ada kebocoran."
+  },
+  {
+    id: 18,
+    soal: "Alat yang digunakan untuk memulihkan refrigeran bekas agar tidak dibuang ke atmosfer disebut...",
+    options: [
+      "Vacuum pump",
+      "Recovery machine (refrigerant recovery unit)",
+      "Manifold gauge",
+      "Refrigerant scale"
+    ],
+    jawaban: 1,
+    pembahasan: "Recovery machine menyedot dan menyimpan refrigeran bekas dalam tabung khusus untuk didaur ulang, sesuai regulasi lingkungan internasional."
+  },
+  {
+    id: 19,
+    soal: "Apa fungsi thermostat dalam sistem HVAC?",
+    options: [
+      "Mengukur aliran udara di grille",
+      "Mengontrol siklus hidup-mati kompresor berdasarkan suhu ruangan",
+      "Mengatur tekanan refrigeran secara otomatis",
+      "Memompa air dingin ke FCU"
+    ],
+    jawaban: 1,
+    pembahasan: "Thermostat memantau suhu ruangan dan mengirim sinyal ke sistem untuk menyalakan atau mematikan komponen pendingin agar suhu sesuai set point."
+  },
+  {
+    id: 20,
+    soal: "Berapa derajat perbedaan suhu (delta T) antara supply air dan return air yang normal pada sistem AC yang bekerja dengan baik?",
+    options: ["1-3°C", "8-14°C", "20-25°C", "0°C (tidak ada perbedaan)"],
+    jawaban: 1,
+    pembahasan: "Delta T antara supply dan return air normal berkisar 8-14°C (tergantung desain sistem). Nilai di luar rentang ini mengindikasikan masalah pada sistem."
+  },
+  {
+    id: 21,
+    soal: "Apa yang dimaksud dengan dehumidifikasi dalam sistem HVAC?",
+    options: [
+      "Proses menambah kelembaban udara",
+      "Proses mengurangi kadar uap air (kelembaban) dari udara",
+      "Proses menyaring partikel debu dari udara",
+      "Proses meningkatkan aliran udara dalam duct"
+    ],
+    jawaban: 1,
+    pembahasan: "Dehumidifikasi adalah proses pengurangan kelembaban udara. Evaporator AC secara alami melakukan dehumidifikasi saat uap air mengembun di permukaan koil yang dingin."
+  },
+  {
+    id: 22,
+    soal: "Sertifikasi kompetensi Mekanik HVAC di Indonesia dikeluarkan oleh...",
+    options: [
+      "Kementerian Pekerjaan Umum",
+      "Badan Nasional Sertifikasi Profesi (BNSP) melalui LSP terakreditasi",
+      "Asosiasi kontraktor HVAC",
+      "Pabrikan AC masing-masing"
+    ],
+    jawaban: 1,
+    pembahasan: "BNSP adalah lembaga pemerintah yang berwenang mengeluarkan sertifikat kompetensi nasional. Pelaksanaannya melalui LSP (Lembaga Sertifikasi Profesi) yang telah mendapat lisensi."
+  },
+  {
+    id: 23,
+    soal: "Efisiensi energi chiller umumnya dinyatakan dalam satuan...",
+    options: [
+      "EER (Energy Efficiency Ratio)",
+      "COP (Coefficient of Performance) atau kW/TR",
+      "BTU/jam",
+      "CFM (Cubic Feet per Minute)"
+    ],
+    jawaban: 1,
+    pembahasan: "Efisiensi chiller dinyatakan dalam COP (makin tinggi makin efisien) atau kW/TR (makin rendah makin efisien). Satuan TR adalah Ton Refrigeration."
+  },
+  {
+    id: 24,
+    soal: "Apa kepanjangan dari BMS dalam konteks gedung pintar (smart building)?",
+    options: [
+      "Building Mechanical System",
+      "Building Management System",
+      "Basic Maintenance Standard",
+      "Building Material Specification"
+    ],
+    jawaban: 1,
+    pembahasan: "BMS (Building Management System) adalah sistem otomasi terpusat yang mengontrol dan memantau seluruh sistem mekanikal-elektrikal gedung termasuk HVAC."
+  },
+  {
+    id: 25,
+    soal: "Jika unit VRF menampilkan error code, langkah pertama yang harus dilakukan teknisi adalah...",
+    options: [
+      "Langsung mengganti PCB utama",
+      "Membaca error code di service manual pabrikan untuk mengidentifikasi penyebab",
+      "Mematikan unit selama 24 jam",
+      "Mengisi ulang refrigeran"
+    ],
+    jawaban: 1,
+    pembahasan: "Setiap error code memiliki arti spesifik yang tercantum dalam service manual. Memahami error code adalah langkah diagnosa pertama yang tepat."
+  },
+  {
+    id: 26,
+    soal: "Alat yang digunakan untuk mengukur suhu bola basah (wet bulb) dan bola kering (dry bulb) untuk menentukan kondisi udara adalah...",
+    options: ["Anemometer", "Psychrometer / Sling Psychrometer", "Manometer", "Tachometer"],
+    jawaban: 1,
+    pembahasan: "Psychrometer mengukur dua suhu untuk menentukan kondisi udara (kelembaban relatif, entalpi, titik embun) menggunakan diagram psikrometrik."
+  },
+  {
+    id: 27,
+    soal: "Berapa jarak minimal yang disarankan antara unit outdoor AC split dengan dinding/penghalang di sisi pembuangan udara?",
+    options: [
+      "Tidak ada jarak minimal",
+      "Minimal 30-50 cm untuk sirkulasi udara kondensor yang memadai",
+      "Minimal 5 meter",
+      "Cukup 5 cm"
+    ],
+    jawaban: 1,
+    pembahasan: "Jarak minimal diperlukan agar udara panas dari kondensor bisa keluar bebas dan tidak bersirkulasi kembali ke kondensor, yang akan menurunkan efisiensi secara drastis."
+  },
+  {
+    id: 28,
+    soal: "Apa fungsi filter HEPA dalam sistem HVAC gedung rumah sakit atau clean room?",
+    options: [
+      "Mendinginkan udara lebih cepat",
+      "Menyaring partikel sangat kecil termasuk bakteri dan virus dari udara",
+      "Mengurangi konsumsi energi sistem",
+      "Meningkatkan tekanan udara dalam duct"
+    ],
+    jawaban: 1,
+    pembahasan: "Filter HEPA (High Efficiency Particulate Air) mampu menyaring partikel hingga 0.3 mikron dengan efisiensi 99.97%, penting untuk lingkungan steril."
+  },
+  {
+    id: 29,
+    soal: "Pada sistem chilled water, suhu air dingin (chilled water supply) yang umum digunakan adalah...",
+    options: ["0°C", "6-7°C", "15-18°C", "25°C"],
+    jawaban: 1,
+    pembahasan: "Chilled water supply temperature umumnya dirancang pada 6-7°C (atau CHW supply 6°C / return 12°C), cukup dingin untuk pendinginan efektif tanpa pembekuan."
+  },
+  {
+    id: 30,
+    soal: "Kapasitas pendinginan sistem HVAC sering dinyatakan dalam satuan...",
+    options: ["Watt (W) dan kWh", "TR (Ton Refrigeration) dan BTU/jam", "Pascal (Pa)", "Lux"],
+    jawaban: 1,
+    pembahasan: "1 TR (Ton Refrigeration) = 12.000 BTU/jam = 3.517 kW. Satuan ini berasal dari kalor yang dibutuhkan untuk mencairkan 1 ton es dalam 24 jam."
+  },
+  {
+    id: 31,
+    soal: "Proses apa yang terjadi ketika udara lembab bersentuhan dengan permukaan evaporator yang lebih dingin dari titik embun udara?",
+    options: ["Evaporasi", "Kondensasi (pengembunan uap air dari udara)", "Sublimasi", "Ionisasi"],
+    jawaban: 1,
+    pembahasan: "Ketika suhu permukaan evaporator di bawah titik embun udara, uap air dalam udara mengembun menjadi air cair di permukaan koil — ini adalah prinsip dehumidifikasi AC."
+  },
+  {
+    id: 32,
+    soal: "Apa yang dimaksud dengan 'fresh air intake' dalam sistem HVAC?",
+    options: [
+      "Saluran pembuangan udara kotor ke luar gedung",
+      "Saluran masuknya udara segar dari luar untuk ventilasi ruangan",
+      "Filter pendingin udara utama",
+      "Inlet refrigeran ke kompresor"
+    ],
+    jawaban: 1,
+    pembahasan: "Fresh air intake adalah titik masuknya udara luar segar ke sistem HVAC untuk memenuhi kebutuhan ventilasi dan menjaga kualitas udara dalam ruangan (IAQ)."
+  },
+  {
+    id: 33,
+    soal: "Saat melakukan pekerjaan di ketinggian (pemasangan duct di plafon gedung tinggi), APD wajib yang harus digunakan adalah...",
+    options: [
+      "Hanya sarung tangan",
+      "Helm, full body harness, sepatu safety, dan kacamata pelindung",
+      "Hanya sepatu safety",
+      "Tidak perlu APD jika platform aman"
+    ],
+    jawaban: 1,
+    pembahasan: "Pekerjaan di ketinggian wajib menggunakan helm (kepala), full body harness (jatuh), sepatu safety (benda jatuh), dan kacamata (debu/serpihan). Ini standar K3 nasional."
+  },
+  {
+    id: 34,
+    soal: "Chiller dengan teknologi magnetic bearing compressor memiliki keunggulan utama berupa...",
+    options: [
+      "Kapasitas pendinginan lebih besar dari chiller konvensional",
+      "Tidak memerlukan pelumas oli sehingga lebih efisien dan minim perawatan",
+      "Dapat menggunakan air laut sebagai refrigeran",
+      "Instalasi lebih mudah dan murah"
+    ],
+    jawaban: 1,
+    pembahasan: "Magnetic bearing compressor menggunakan levitasi magnetik menggantikan bantalan mekanis dan oli, sehingga lebih efisien, lebih senyap, dan hampir bebas perawatan."
+  },
+  {
+    id: 35,
+    soal: "Apa yang menyebabkan kondensasi berlebihan (icing/frost) pada evaporator AC?",
+    options: [
+      "Refrigeran terlalu banyak dan tekanan terlalu tinggi",
+      "Airflow terlalu rendah (filter kotor) atau refrigeran kurang sehingga suhu evaporator terlalu rendah",
+      "Suhu ruangan terlalu tinggi",
+      "Kondensor terlalu bersih"
+    ],
+    jawaban: 1,
+    pembahasan: "Icing pada evaporator terjadi karena suhu permukaan turun di bawah 0°C, disebabkan airflow kurang (filter mampet) atau refrigeran kurang yang menurunkan tekanan suction."
+  },
+  {
+    id: 36,
+    soal: "Apa fungsi expansion valve (TXV/EEV) pada sistem HVAC?",
+    options: [
+      "Memampatkan uap refrigeran bertekanan rendah",
+      "Mengontrol aliran refrigeran ke evaporator dan menurunkan tekanannya",
+      "Membuang panas refrigeran ke lingkungan",
+      "Mengukur suhu refrigeran secara otomatis"
+    ],
+    jawaban: 1,
+    pembahasan: "Expansion valve (TXV=Thermostatic, EEV=Electronic) mengontrol laju aliran refrigeran ke evaporator sekaligus menurunkan tekanan, memungkinkan refrigeran menguap dan menyerap panas."
+  },
+  {
+    id: 37,
+    soal: "Berapa standar kelembaban relatif (RH) yang nyaman untuk lingkungan perkantoran?",
+    options: ["10-20% RH", "30-60% RH", "70-90% RH", "Di atas 90% RH"],
+    jawaban: 1,
+    pembahasan: "ASHRAE merekomendasikan kelembaban relatif 30-60% untuk kenyamanan dan mencegah pertumbuhan jamur. Di bawah 30% menyebabkan udara terlalu kering."
+  },
+  {
+    id: 38,
+    soal: "Sistem HVAC yang memiliki kemampuan pendinginan dan pemanasan (heating & cooling) sekaligus disebut...",
+    options: ["Window AC", "Heat pump system", "Evaporative cooler", "Humidifier"],
+    jawaban: 1,
+    pembahasan: "Heat pump dapat memindahkan panas dari dalam ke luar (mode pendinginan) atau dari luar ke dalam (mode pemanasan) dengan membalik siklus refrigerasi."
+  },
+  {
+    id: 39,
+    soal: "Apa yang harus dilakukan teknisi saat mendapati tekanan suction chiller terlalu rendah?",
+    options: [
+      "Langsung menambah refrigeran tanpa diagnosis lebih lanjut",
+      "Periksa beban pendinginan, suhu chilled water, kondisi evaporator, dan kemungkinan kebocoran refrigeran",
+      "Matikan chiller selama 1 jam",
+      "Tambah tegangan listrik ke kompresor"
+    ],
+    jawaban: 1,
+    pembahasan: "Tekanan suction rendah bisa disebabkan berbagai hal: beban kurang, evaporator kotor, atau refrigeran bocor. Diagnosis sistematis diperlukan sebelum tindakan."
+  },
+  {
+    id: 40,
+    soal: "Diffuser dalam sistem duct berfungsi sebagai...",
+    options: [
+      "Pengukur aliran udara di duct",
+      "Outlet udara yang mendistribusikan aliran udara secara merata ke ruangan",
+      "Filter partikel debu halus",
+      "Pengontrol tekanan dalam duct"
+    ],
+    jawaban: 1,
+    pembahasan: "Diffuser adalah outlet akhir dalam sistem distribusi udara yang menyebarkan udara terkondisi secara merata ke seluruh area ruangan."
+  },
+  {
+    id: 41,
+    soal: "Pada sistem HVAC gedung, tekanan udara di ruangan yang lebih tinggi dari tekanan koridor (positive pressure) biasanya diterapkan di...",
+    options: [
+      "Toilet dan dapur",
+      "Ruang operasi rumah sakit dan clean room farmasi",
+      "Basement parkir",
+      "Ruang server"
+    ],
+    jawaban: 1,
+    pembahasan: "Positive pressure mencegah udara luar yang mungkin terkontaminasi masuk ke ruangan steril. Diterapkan di ruang operasi, NICU, dan clean room untuk menjaga sterilitas."
+  },
+  {
+    id: 42,
+    soal: "Apa yang dimaksud dengan 'short cycling' pada kompresor AC?",
+    options: [
+      "Kompresor bekerja dalam waktu yang sangat lama tanpa henti",
+      "Kompresor sering hidup-mati dalam interval sangat pendek yang tidak normal",
+      "Kompresor bekerja dengan kecepatan rendah secara terus-menerus",
+      "Kompresor berhenti mendadak karena kelebihan beban"
+    ],
+    jawaban: 1,
+    pembahasan: "Short cycling adalah kondisi dimana kompresor sering on-off dalam interval sangat pendek. Ini merusak kompresor dan bisa disebabkan refrigeran berlebih, thermostat rusak, atau sistem oversized."
+  },
+  {
+    id: 43,
+    soal: "Mengapa instalasi pipa refrigeran harus diinsulasi?",
+    options: [
+      "Agar pipa terlihat lebih rapi dan profesional",
+      "Mencegah kondensasi (pipa berkeringat) dan menjaga suhu refrigeran agar tidak berubah selama perjalanan",
+      "Mengurangi getaran dan kebisingan pipa",
+      "Memudahkan identifikasi jenis pipa"
+    ],
+    jawaban: 1,
+    pembahasan: "Insulasi mencegah pipa refrigeran dingin berkeringat (kondensasi yang merusak bangunan) dan mengurangi kehilangan energi pendinginan selama transit dalam pipa."
+  },
+  {
+    id: 44,
+    soal: "Saat melakukan pressure test menggunakan nitrogen pada sistem refrigeran, berapa tekanan yang umumnya digunakan?",
+    options: [
+      "Sama dengan tekanan operasi normal",
+      "Lebih tinggi dari tekanan operasi normal, biasanya 1.5x tekanan desain",
+      "Lebih rendah dari tekanan operasi",
+      "Tekanan atmosfer saja (1 bar)"
+    ],
+    jawaban: 1,
+    pembahasan: "Pressure test dilakukan pada 1.5x tekanan desain maksimum untuk memastikan keamanan sistem di bawah kondisi tekanan berlebih, sesuai standar ASHRAE dan SMACNA."
+  },
+  {
+    id: 45,
+    soal: "Berapa persen udara segar minimum yang direkomendasikan ASHRAE 62.1 dalam sistem ventilasi perkantoran?",
+    options: [
+      "1-5%",
+      "10-15% atau lebih tergantung kepadatan penghuni",
+      "50%",
+      "100% udara segar"
+    ],
+    jawaban: 1,
+    pembahasan: "ASHRAE 62.1 mengatur minimum ventilation rate berdasarkan jumlah penghuni dan luas area. Umumnya 10-15% atau lebih untuk perkantoran standar."
+  },
+  {
+    id: 46,
+    soal: "Apa fungsi drain pan (bak penampung kondensat) pada unit indoor AC?",
+    options: [
+      "Menyimpan refrigeran cadangan",
+      "Menampung air kondensat dari evaporator agar tidak menetes ke ruangan",
+      "Mendinginkan motor kompresor",
+      "Mengukur volume aliran refrigeran"
+    ],
+    jawaban: 1,
+    pembahasan: "Drain pan menampung tetesan air kondensat dari evaporator dan mengalirkannya keluar melalui drain pipe. Jika tersumbat, air akan meluap dan meneteskan air ke ruangan."
+  },
+  {
+    id: 47,
+    soal: "Refrigeran R-32 memiliki keunggulan dibanding R-410A berupa...",
+    options: [
+      "Kapasitas pendinginan lebih rendah",
+      "GWP lebih rendah (sekitar 675 vs 2088) sehingga lebih ramah lingkungan",
+      "Tidak mudah terbakar sama sekali",
+      "Harga jauh lebih mahal"
+    ],
+    jawaban: 1,
+    pembahasan: "R-32 memiliki GWP 675, jauh lebih rendah dari R-410A (GWP 2088), sehingga lebih ramah lingkungan. R-32 juga lebih efisien tetapi sedikit mudah terbakar (A2L class)."
+  },
+  {
+    id: 48,
+    soal: "Apa yang dimaksud dengan 'superheat' dalam konteks sistem refrigerasi HVAC?",
+    options: [
+      "Kondisi refrigeran yang terlalu panas di kondensor",
+      "Perbedaan suhu uap refrigeran di atas titik didihnya saat keluar evaporator",
+      "Kondisi ketika kompresor terlalu panas dan mati",
+      "Tekanan refrigeran yang melebihi batas operasi"
+    ],
+    jawaban: 1,
+    pembahasan: "Superheat adalah jumlah panas tambahan yang diterima uap refrigeran di atas titik penguapannya. Superheat yang tepat (5-10°C) memastikan refrigeran 100% uap sebelum masuk kompresor."
+  },
+  {
+    id: 49,
+    soal: "Pada sistem VAV (Variable Air Volume), volume udara yang masuk ke setiap zona diatur oleh...",
+    options: [
+      "Kecepatan fan AHU saja",
+      "VAV box (kotak VAV) yang memiliki damper yang dapat diatur secara otomatis",
+      "Ukuran grille di masing-masing ruangan",
+      "Thermostat sentral yang sama untuk semua ruangan"
+    ],
+    jawaban: 1,
+    pembahasan: "VAV box mengandung damper yang diatur oleh kontroler berdasarkan sinyal thermostat lokal, sehingga setiap zona mendapat volume udara yang sesuai kebutuhan."
+  },
+  {
+    id: 50,
+    soal: "Apa tujuan utama water treatment pada sistem cooling tower?",
+    options: [
+      "Mendinginkan air lebih cepat",
+      "Mencegah pertumbuhan bakteri (legionella), kerak (scale), dan korosi pada sistem air",
+      "Mengurangi konsumsi daya pompa",
+      "Meningkatkan kapasitas chiller"
+    ],
+    jawaban: 1,
+    pembahasan: "Water treatment mencegah tiga masalah utama: kerak (scale) yang menghambat transfer panas, korosi yang merusak pipa, dan pertumbuhan bakteri Legionella yang berbahaya bagi kesehatan."
+  },
+  {
+    id: 51,
+    soal: "Saat komisioning sistem HVAC baru, dokumen apa yang harus diserahkan kepada owner/pemilik gedung?",
+    options: [
+      "Hanya nota pembayaran dan kwitansi",
+      "As-built drawing, manual operasi, sertifikat komisioning, dan laporan TAB",
+      "Hanya brosur produk yang dipasang",
+      "Tidak ada dokumen yang diperlukan"
+    ],
+    jawaban: 1,
+    pembahasan: "Paket dokumentasi komisioning lengkap (as-built, O&M manual, TAB report, warranty) penting untuk operasional, perawatan, dan klaim garansi di masa mendatang."
+  },
+  {
+    id: 52,
+    soal: "Berapa nilai COP minimum chiller efisien tinggi yang umum direkomendasikan untuk gedung green building?",
+    options: ["COP 1.0", "COP 2.5", "COP 5.0 atau lebih", "COP tidak relevan untuk chiller"],
+    jawaban: 2,
+    pembahasan: "Chiller efisiensi tinggi untuk green building umumnya memiliki COP 5.0 atau lebih (setara 0.7 kW/TR atau lebih rendah), dibanding chiller konvensional ber-COP 3-4."
+  },
+  {
+    id: 53,
+    soal: "Apa langkah pertama yang harus dilakukan saat mendapat laporan 'AC tidak dingin' dari pengguna gedung?",
+    options: [
+      "Langsung mengganti kompresor",
+      "Lakukan pemeriksaan visual dan tanya detail keluhan (sejak kapan, seluruh ruangan atau sebagian, dsb.)",
+      "Langsung mengisi refrigeran",
+      "Matikan sistem dan tunggu 24 jam"
+    ],
+    jawaban: 1,
+    pembahasan: "Diagnosis yang baik dimulai dengan anamnesis (menggali informasi keluhan) dan pemeriksaan visual, sebelum menggunakan alat ukur untuk diagnosis lebih lanjut."
+  }
+];
+const soalRefrigerasi = [
+  {
+    id: 1,
+    soal: "Apakah fungsi utama kompresor dalam sistem refrigerasi?",
+    options: [
+      "Menyerap panas dari ruangan",
+      "Memampatkan uap refrigeran dari tekanan rendah ke tekanan tinggi",
+      "Menurunkan suhu refrigeran secara langsung",
+      "Mengembunkan refrigeran menjadi cairan"
+    ],
+    jawaban: 1,
+    pembahasan: "Kompresor adalah jantung sistem refrigerasi yang bertugas memampatkan (mengkompresi) uap refrigeran dari tekanan rendah ke tekanan tinggi."
+  },
+  {
+    id: 2,
+    soal: "Pada siklus kompresi uap standar, urutan komponen yang dilalui refrigeran yang benar adalah...",
+    options: [
+      "Kondensor → Kompresor → Evaporator → Pipa Kapiler",
+      "Kompresor → Kondensor → Pipa Kapiler → Evaporator",
+      "Evaporator → Kondensor → Kompresor → Pipa Kapiler",
+      "Pipa Kapiler → Kompresor → Kondensor → Evaporator"
+    ],
+    jawaban: 1,
+    pembahasan: "Urutan siklus: Kompresor → Kondensor → Katup Ekspansi/Pipa Kapiler → Evaporator → kembali ke Kompresor."
+  },
+  {
+    id: 3,
+    soal: "Refrigeran R-600a adalah nama lain dari...",
+    options: ["Freon-22", "R-134a", "Isobutana", "R-404A"],
+    jawaban: 2,
+    pembahasan: "R-600a adalah Isobutana, refrigeran hidrokarbon alami yang ramah lingkungan dan banyak digunakan pada kulkas modern."
+  },
+  {
+    id: 4,
+    soal: "Alat yang digunakan untuk mengukur tekanan suction dan discharge pada sistem refrigerasi adalah...",
+    options: ["Multimeter", "Manifold Gauge", "Termometer Digital", "Clamp Meter"],
+    jawaban: 1,
+    pembahasan: "Manifold Gauge (compound gauge set) digunakan untuk mengukur tekanan rendah (suction) dan tekanan tinggi (discharge)."
+  },
+  {
+    id: 5,
+    soal: "Proses apa yang dilakukan sebelum pengisian refrigeran baru ke dalam sistem?",
+    options: ["Brazing", "Flushing", "Vacuuming (evakuasi)", "Defrosting"],
+    jawaban: 2,
+    pembahasan: "Proses vakum (vacuuming) dilakukan untuk mengeluarkan udara dan uap air dari sistem sebelum refrigeran diisikan."
+  },
+  {
+    id: 6,
+    soal: "Protokol Montreal mengatur tentang...",
+    options: [
+      "Standar keselamatan kerja teknisi refrigerasi",
+      "Penghapusan zat-zat yang merusak lapisan ozon termasuk refrigeran CFC",
+      "Efisiensi energi peralatan rumah tangga",
+      "Kualifikasi kompetensi teknisi AC"
+    ],
+    jawaban: 1,
+    pembahasan: "Protokol Montreal (1987) adalah perjanjian internasional untuk melindungi lapisan ozon dengan menghapus bahan CFC dan HCFC."
+  },
+  {
+    id: 7,
+    soal: "Komponen yang berfungsi sebagai 'jebakan' kotoran dan penyerap uap air dalam sistem refrigerasi adalah...",
+    options: ["Kapasitor", "Filter Dryer", "Starting Relay", "Overload Protector"],
+    jawaban: 1,
+    pembahasan: "Filter Dryer (saringan pengering) menyaring partikel kotoran dan menyerap kelembaban (uap air) dalam sistem refrigerasi."
+  },
+  {
+    id: 8,
+    soal: "Berapa nilai vakum minimal yang harus dicapai saat proses evakuasi sistem refrigerasi?",
+    options: ["1000 mikron Hg", "750 mikron Hg", "500 mikron Hg", "200 mikron Hg"],
+    jawaban: 2,
+    pembahasan: "Vakum minimal yang disarankan adalah 500 mikron Hg atau lebih rendah untuk memastikan sistem benar-benar bebas dari udara dan uap air."
+  },
+  {
+    id: 9,
+    soal: "Apa yang dimaksud dengan GWP (Global Warming Potential) dalam konteks refrigeran?",
+    options: [
+      "Kemampuan refrigeran merusak lapisan ozon",
+      "Efisiensi pendinginan refrigeran dibanding air",
+      "Potensi pemanasan global suatu refrigeran relatif terhadap CO2",
+      "Batas tekanan maksimum operasi refrigeran"
+    ],
+    jawaban: 2,
+    pembahasan: "GWP adalah indeks yang mengukur seberapa besar potensi pemanasan global suatu gas selama 100 tahun dibandingkan CO2 (GWP=1)."
+  },
+  {
+    id: 10,
+    soal: "Gejala kulkas terlalu banyak bunga es (frost) pada evaporator paling mungkin disebabkan oleh...",
+    options: [
+      "Refrigeran terlalu banyak",
+      "Kompresor terlalu kuat",
+      "Gasket pintu bocor atau defrost heater rusak",
+      "Kondensor terlalu panas"
+    ],
+    jawaban: 2,
+    pembahasan: "Frost berlebihan terjadi karena udara lembab masuk (gasket bocor) atau sistem defrost tidak bekerja (heater/thermostat defrost rusak)."
+  },
+  {
+    id: 11,
+    soal: "Alat Pelindung Diri (APD) yang wajib digunakan saat menangani refrigeran adalah...",
+    options: [
+      "Helm proyek dan sepatu safety saja",
+      "Sarung tangan tahan kimia, kacamata pelindung, dan masker",
+      "Hanya sarung tangan karet biasa",
+      "Tidak perlu APD karena refrigeran tidak berbahaya"
+    ],
+    jawaban: 1,
+    pembahasan: "Saat menangani refrigeran, wajib menggunakan sarung tangan tahan kimia, kacamata pelindung, dan masker karena refrigeran dapat menyebabkan frostbite dan bahaya inhalasi."
+  },
+  {
+    id: 12,
+    soal: "Suhu kondensasi pada kondensor normalnya harus...",
+    options: [
+      "Sama dengan suhu evaporasi",
+      "Lebih rendah dari suhu evaporasi",
+      "Lebih tinggi dari suhu ruangan di sekitar kondensor",
+      "Sama dengan suhu ruangan"
+    ],
+    jawaban: 2,
+    pembahasan: "Suhu kondensasi harus lebih tinggi dari suhu lingkungan sekitar kondensor agar panas dapat dilepaskan ke lingkungan."
+  },
+  {
+    id: 13,
+    soal: "Kapasitor pada sistem AC berfungsi untuk...",
+    options: [
+      "Menyimpan refrigeran cadangan",
+      "Membantu start dan meningkatkan efisiensi motor kompresor dan fan",
+      "Mengatur suhu thermostat",
+      "Melindungi dari arus pendek"
+    ],
+    jawaban: 1,
+    pembahasan: "Kapasitor (start dan run capacitor) berfungsi memberikan daya tambahan saat start motor dan meningkatkan efisiensi operasi motor."
+  },
+  {
+    id: 14,
+    soal: "Apakah yang dimaksud dengan tekanan suction dalam sistem AC?",
+    options: [
+      "Tekanan di sisi keluar kompresor",
+      "Tekanan refrigeran di sisi masuk (hisap) kompresor",
+      "Tekanan di kondensor",
+      "Tekanan pengisian refrigeran"
+    ],
+    jawaban: 1,
+    pembahasan: "Tekanan suction (hisap) adalah tekanan refrigeran pada sisi masuk kompresor, yaitu sisi tekanan rendah sistem."
+  },
+  {
+    id: 15,
+    soal: "Metode penyambungan pipa tembaga yang paling kuat dan kedap untuk sistem refrigerasi adalah...",
+    options: [
+      "Solder lunak (soldering)",
+      "Brazing (solder keras)",
+      "Las listrik (arc welding)",
+      "Perekat epoxy"
+    ],
+    jawaban: 1,
+    pembahasan: "Brazing menggunakan logam pengisi pada suhu >450°C menghasilkan sambungan yang kuat dan tahan terhadap tekanan sistem refrigerasi."
+  },
+  {
+    id: 16,
+    soal: "Refrigeran R-22 termasuk dalam kelompok...",
+    options: [
+      "CFC (Chlorofluorocarbon)",
+      "HCFC (Hydrochlorofluorocarbon)",
+      "HFC (Hydrofluorocarbon)",
+      "HFO (Hydrofluoroolefin)"
+    ],
+    jawaban: 1,
+    pembahasan: "R-22 (HCFC-22) termasuk kelompok HCFC, yang sedang dalam proses phase-out karena masih mengandung klorin yang merusak ozon."
+  },
+  {
+    id: 17,
+    soal: "Saat pengisian refrigeran tipe HFC (seperti R-410A), refrigeran harus diisi dalam kondisi...",
+    options: [
+      "Gas/uap saja",
+      "Cair saja",
+      "Cair atau gas sesuai port yang digunakan",
+      "Campuran cair dan gas secara bersamaan"
+    ],
+    jawaban: 1,
+    pembahasan: "R-410A adalah refrigeran campuran (blend) yang harus diisi dalam kondisi cair agar komposisi campurannya tetap tepat."
+  },
+  {
+    id: 18,
+    soal: "Overload Protector pada kompresor berfungsi untuk...",
+    options: [
+      "Mengatur kecepatan putaran kompresor",
+      "Melindungi kompresor dari kerusakan akibat suhu atau arus berlebih",
+      "Mengontrol tekanan discharge",
+      "Menjaga tekanan suction tetap stabil"
+    ],
+    jawaban: 1,
+    pembahasan: "Overload Protector adalah perangkat keselamatan yang memutus arus listrik ke kompresor jika suhu atau arus melebihi batas aman."
+  },
+  {
+    id: 19,
+    soal: "Proses defrost pada kulkas bertujuan untuk...",
+    options: [
+      "Menurunkan suhu freezer lebih cepat",
+      "Mencairkan bunga es yang menumpuk di evaporator",
+      "Meningkatkan tekanan refrigeran",
+      "Membersihkan kondensor dari debu"
+    ],
+    jawaban: 1,
+    pembahasan: "Defrost adalah proses pencairan bunga es (frost) yang menumpuk di evaporator agar transfer panas tetap efisien."
+  },
+  {
+    id: 20,
+    soal: "Berapa derajat kelayakan suhu penyimpanan pada kompartemen freezer kulkas rumah tangga?",
+    options: [
+      "-5°C hingga 0°C",
+      "0°C hingga 4°C",
+      "-18°C hingga -15°C",
+      "-10°C hingga -5°C"
+    ],
+    jawaban: 2,
+    pembahasan: "Suhu freezer standar untuk penyimpanan makanan yang aman adalah -18°C atau lebih rendah sesuai standar internasional."
+  },
+  {
+    id: 21,
+    soal: "Alat yang digunakan untuk mendeteksi kebocoran refrigeran secara elektronik adalah...",
+    options: [
+      "Thermometer infrared",
+      "Leak detector / Electronic refrigerant detector",
+      "Manifold gauge",
+      "Vacuum pump"
+    ],
+    jawaban: 1,
+    pembahasan: "Electronic leak detector (detektor kebocoran) mampu mendeteksi kebocoran refrigeran yang sangat kecil sekalipun."
+  },
+  {
+    id: 22,
+    soal: "Pipa kapiler dalam sistem refrigerasi berfungsi sebagai...",
+    options: [
+      "Penghubung kondensor ke kompresor",
+      "Katup ekspansi yang menurunkan tekanan dan suhu refrigeran",
+      "Tempat penyimpanan refrigeran",
+      "Filter uap air"
+    ],
+    jawaban: 1,
+    pembahasan: "Pipa kapiler adalah katup ekspansi sederhana berupa pipa kecil panjang yang menurunkan tekanan refrigeran dari sisi tinggi ke sisi rendah."
+  },
+  {
+    id: 23,
+    soal: "Jika tekanan suction terlalu rendah pada sistem AC, kemungkinan penyebabnya adalah...",
+    options: [
+      "Refrigeran terlalu banyak",
+      "Filter evaporator kotor atau refrigeran kurang",
+      "Kondensor terlalu dingin",
+      "Kompresor terlalu kuat"
+    ],
+    jawaban: 1,
+    pembahasan: "Tekanan suction rendah mengindikasikan kurangnya refrigeran (kebocoran) atau evaporator tersumbat (filter kotor sehingga aliran udara terhambat)."
+  },
+  {
+    id: 24,
+    soal: "Apa arti singkatan SKKNI dalam konteks ketenagakerjaan Indonesia?",
+    options: [
+      "Standar Kualifikasi Kompetensi Nasional Indonesia",
+      "Standar Kompetensi Kerja Nasional Indonesia",
+      "Sertifikat Keahlian Kerja Nasional Indonesia",
+      "Standar Keterampilan Khusus Nasional Indonesia"
+    ],
+    jawaban: 1,
+    pembahasan: "SKKNI adalah Standar Kompetensi Kerja Nasional Indonesia, acuan kompetensi tenaga kerja yang ditetapkan Kemenaker RI."
+  },
+  {
+    id: 25,
+    soal: "Nitrogen kering (dry nitrogen) dialirkan ke dalam pipa saat proses brazing bertujuan untuk...",
+    options: [
+      "Mendinginkan sambungan las",
+      "Mencegah terbentuknya kerak oksida di dalam pipa",
+      "Membantu aliran refrigeran",
+      "Menguji kebocoran setelah brazing"
+    ],
+    jawaban: 1,
+    pembahasan: "Nitrogen kering dialirkan untuk menciptakan atmosfer inert di dalam pipa sehingga mencegah oksidasi yang menghasilkan kerak yang bisa menyumbat sistem."
+  },
+  {
+    id: 26,
+    soal: "Satuan tekanan yang umum digunakan pada manifold gauge sistem refrigerasi adalah...",
+    options: ["Bar dan PSI", "Watt dan Ampere", "Celsius dan Fahrenheit", "Volt dan Ohm"],
+    jawaban: 0,
+    pembahasan: "Tekanan pada manifold gauge umumnya dinyatakan dalam Bar (sistem metrik) dan PSI (Pound per Square Inch, sistem imperial)."
+  },
+  {
+    id: 27,
+    soal: "Kondisi refrigeran di dalam evaporator saat proses pendinginan berlangsung adalah...",
+    options: [
+      "Cairan bertekanan tinggi",
+      "Campuran cair-uap bertekanan rendah yang menguap",
+      "Uap bertekanan tinggi",
+      "Cairan bertekanan rendah yang tidak berubah fasa"
+    ],
+    jawaban: 1,
+    pembahasan: "Di evaporator, refrigeran berbentuk campuran cair-uap bertekanan rendah yang menyerap panas dan berubah fasa menjadi uap sepenuhnya."
+  },
+  {
+    id: 28,
+    soal: "Berapa lama minimal waktu yang disarankan untuk proses vakum sistem refrigerasi?",
+    options: ["5 menit", "15 menit", "30 menit", "2 jam"],
+    jawaban: 2,
+    pembahasan: "Vakum minimal 30 menit disarankan untuk memastikan sistem benar-benar bebas dari udara dan uap air sebelum pengisian refrigeran."
+  },
+  {
+    id: 29,
+    soal: "Thermostat pada kulkas berfungsi untuk...",
+    options: [
+      "Mengatur kecepatan fan evaporator",
+      "Mengontrol siklus hidup-mati kompresor berdasarkan suhu ruang pendingin",
+      "Mengatur tekanan refrigeran secara otomatis",
+      "Melindungi dari tegangan listrik berlebih"
+    ],
+    jawaban: 1,
+    pembahasan: "Thermostat memantau suhu di dalam kulkas dan secara otomatis mematikan kompresor saat suhu target tercapai, dan menghidupkannya kembali saat suhu naik."
+  },
+  {
+    id: 30,
+    soal: "Refrigeran yang paling banyak digunakan pada kulkas rumah tangga modern (ramah lingkungan) adalah...",
+    options: ["R-12", "R-22", "R-600a (Isobutana)", "R-404A"],
+    jawaban: 2,
+    pembahasan: "R-600a (Isobutana) kini menjadi standar industri kulkas rumah tangga karena memiliki ODP=0 dan GWP sangat rendah (~3)."
+  },
+  {
+    id: 31,
+    soal: "Jika kompresor berjalan terus tanpa henti (tidak mau mati) dan ruangan tidak dingin, kemungkinan penyebabnya adalah...",
+    options: [
+      "Thermostat rusak saja",
+      "Refrigeran bocor sehingga sistem tidak mampu mencapai suhu target",
+      "Fan motor terlalu cepat",
+      "Kapasitor terlalu besar"
+    ],
+    jawaban: 1,
+    pembahasan: "Refrigeran yang bocor membuat kapasitas pendinginan berkurang drastis, sehingga kompresor terus bekerja tanpa berhasil mencapai set point thermostat."
+  },
+  {
+    id: 32,
+    soal: "Saat memasang unit AC split, posisi unit outdoor harus...",
+    options: [
+      "Di dalam ruangan yang sama dengan unit indoor",
+      "Di tempat dengan ventilasi baik dan tidak terkena sinar matahari langsung berlebihan",
+      "Di lantai dasar agar pipa lebih pendek",
+      "Menempel langsung di dinding tanpa jarak"
+    ],
+    jawaban: 1,
+    pembahasan: "Unit outdoor membutuhkan ventilasi udara yang baik untuk melepas panas dari kondensor. Paparan sinar matahari berlebihan menurunkan efisiensi."
+  },
+  {
+    id: 33,
+    soal: "Apa fungsi starting relay pada kompresor kulkas?",
+    options: [
+      "Mengatur suhu thermostat",
+      "Membantu kompresor start dengan memberikan arus tambahan pada kumparan start",
+      "Melindungi dari tegangan tinggi",
+      "Mengatur kecepatan motor fan"
+    ],
+    jawaban: 1,
+    pembahasan: "Starting relay menghubungkan kumparan start kompresor sesaat saat start untuk memberikan torsi awal, lalu memutuskannya saat motor sudah berputar normal."
+  },
+  {
+    id: 34,
+    soal: "Tekanan operasi normal sisi tekanan rendah (suction) pada AC yang menggunakan R-410A adalah sekitar...",
+    options: [
+      "1-2 Bar",
+      "3-5 Bar (sekitar 45-75 PSI)",
+      "8-12 Bar",
+      "15-20 Bar"
+    ],
+    jawaban: 1,
+    pembahasan: "Tekanan suction normal R-410A pada kondisi operasi standar adalah sekitar 7-9 Bar (100-130 PSI), tergantung suhu evaporasi."
+  },
+  {
+    id: 35,
+    soal: "Proses apa yang dilakukan untuk membersihkan kotoran yang menyumbat di dalam pipa atau komponen refrigerasi?",
+    options: [
+      "Vacuuming",
+      "Flushing (pembilasan) dengan nitrogen atau refrigeran khusus",
+      "Brazing",
+      "Defrosting"
+    ],
+    jawaban: 1,
+    pembahasan: "Flushing menggunakan nitrogen atau refrigeran flushing agent untuk mendorong dan membersihkan kotoran yang tersumbat di dalam sistem."
+  },
+  {
+    id: 36,
+    soal: "Berapa tegangan listrik standar untuk peralatan rumah tangga di Indonesia?",
+    options: ["110 Volt, 60 Hz", "220 Volt, 50 Hz", "380 Volt, 50 Hz", "240 Volt, 60 Hz"],
+    jawaban: 1,
+    pembahasan: "Standar listrik rumah tangga Indonesia adalah 220 Volt dengan frekuensi 50 Hz."
+  },
+  {
+    id: 37,
+    soal: "Saat memeriksa kompresor dengan multimeter, nilai tahanan (resistance) yang normal adalah...",
+    options: [
+      "Nilai C-S + C-R = C-S saja",
+      "Nilai C-S lebih besar dari C-R, dan nilai R+S = nilai antara S-R",
+      "Semua terminal menunjukkan nilai 0 ohm",
+      "Semua terminal menunjukkan nilai tak terhingga (OL)"
+    ],
+    jawaban: 1,
+    pembahasan: "Pada kompresor normal: R (Run winding) memiliki tahanan lebih rendah dari S (Start winding), dan R+S=nilai antara S-R terminal."
+  },
+  {
+    id: 38,
+    soal: "K3-LH dalam pekerjaan refrigerasi merupakan singkatan dari...",
+    options: [
+      "Keahlian, Keterampilan, dan Ketangkasan dalam Lingkungan Hidup",
+      "Keselamatan dan Kesehatan Kerja serta Lingkungan Hidup",
+      "Kualitas, Keandalan, dan Kepatuhan terhadap Lingkungan Hidup",
+      "Kontrol, Kendali, dan Keamanan dalam Lingkungan Hidup"
+    ],
+    jawaban: 1,
+    pembahasan: "K3-LH adalah singkatan dari Keselamatan dan Kesehatan Kerja serta Lingkungan Hidup, yang menjadi standar wajib dalam setiap pekerjaan teknis."
+  },
+  {
+    id: 39,
+    soal: "Berapakah nilai COP (Coefficient of Performance) yang lebih baik pada sistem refrigerasi?",
+    options: [
+      "COP yang lebih rendah mendekati 0",
+      "COP yang lebih tinggi mendekati atau lebih dari 1",
+      "COP sama dengan 1 adalah yang terbaik",
+      "COP tidak relevan untuk refrigerasi domestik"
+    ],
+    jawaban: 1,
+    pembahasan: "COP adalah perbandingan efek refrigerasi (panas yang diserap) dengan daya yang dikonsumsi. Nilai COP yang lebih tinggi berarti sistem lebih efisien."
+  },
+  {
+    id: 40,
+    soal: "Apa yang harus dilakukan jika ditemukan kebocoran refrigeran sebelum melakukan pengisian ulang?",
+    options: [
+      "Langsung isi refrigeran tanpa memperbaiki kebocoran",
+      "Perbaiki kebocoran terlebih dahulu, vakum ulang, baru isi refrigeran",
+      "Tambahkan sealant ke dalam sistem",
+      "Ganti seluruh unit jika ada kebocoran"
+    ],
+    jawaban: 1,
+    pembahasan: "Kebocoran harus diperbaiki (brazing, ganti fitting) terlebih dahulu. Jika langsung diisi, refrigeran akan bocor lagi dan menyebabkan polusi udara."
+  },
+  {
+    id: 41,
+    soal: "Manakah yang merupakan tanda kompresor AC mengalami short circuit (hubung singkat) saat diuji dengan multimeter?",
+    options: [
+      "Nilai tahanan antar terminal sangat tinggi (mega ohm)",
+      "Nilai tahanan antara terminal dan body/ground mendekati 0 ohm",
+      "Kompresor berputar normal saat diberi tegangan",
+      "Tidak ada arus yang mengalir ke kompresor"
+    ],
+    jawaban: 1,
+    pembahasan: "Short circuit ke ground ditandai dengan nilai tahanan mendekati 0 ohm antara terminal motor dan body (casing) kompresor."
+  },
+  {
+    id: 42,
+    soal: "Efisiensi energi AC rumah tangga dinyatakan dengan nilai...",
+    options: [
+      "ODP (Ozone Depletion Potential)",
+      "GWP (Global Warming Potential)",
+      "EER atau SEER (Energy Efficiency Ratio)",
+      "CFC Index"
+    ],
+    jawaban: 2,
+    pembahasan: "EER (Energy Efficiency Ratio) atau SEER (Seasonal EER) menyatakan efisiensi energi AC. Nilai lebih tinggi = lebih hemat energi."
+  },
+  {
+    id: 43,
+    soal: "Gas nitrogen yang digunakan untuk menguji kebocoran (pressure test) setelah brazing harus bertekanan...",
+    options: [
+      "Sama dengan tekanan operasi normal refrigeran",
+      "Sedikit di atas tekanan operasi, biasanya 1.5x tekanan operasi normal",
+      "Lebih rendah dari tekanan operasi",
+      "Tidak ada standar tekanan tertentu"
+    ],
+    jawaban: 1,
+    pembahasan: "Pressure test dengan nitrogen dilakukan pada tekanan sekitar 1.5x tekanan operasi normal untuk memastikan semua sambungan benar-benar kuat dan kedap."
+  },
+  {
+    id: 44,
+    soal: "Komponen mana yang berfungsi sebagai 'mata' thermostat elektronik modern pada kulkas?",
+    options: [
+      "Kapasitor keramik",
+      "Sensor NTC (Negative Temperature Coefficient) / thermistor",
+      "Relay elektromagnetik",
+      "Dioda rectifier"
+    ],
+    jawaban: 1,
+    pembahasan: "Sensor NTC atau thermistor mengubah perubahan suhu menjadi perubahan hambatan yang dibaca oleh PCB kontrol sebagai input pengatur suhu."
+  },
+  {
+    id: 45,
+    soal: "Kapan seharusnya filter/strainer pada unit AC indoor dibersihkan?",
+    options: [
+      "Setiap 5 tahun sekali",
+      "Setiap 3-6 bulan atau lebih sering jika lingkungan berdebu",
+      "Hanya saat unit rusak",
+      "Tidak perlu dibersihkan karena filter adalah komponen sekali pakai"
+    ],
+    jawaban: 1,
+    pembahasan: "Filter AC indoor sebaiknya dibersihkan setiap 1-3 bulan (tergantung intensitas penggunaan dan kondisi lingkungan) untuk menjaga efisiensi dan kualitas udara."
+  },
+  {
+    id: 46,
+    soal: "Apa risiko utama membuang refrigeran ke atmosfer secara sembarangan?",
+    options: [
+      "Hanya mengurangi jumlah refrigeran yang tersedia",
+      "Merusak lapisan ozon dan/atau berkontribusi pada pemanasan global",
+      "Membuat sistem AC lebih efisien",
+      "Tidak ada risiko karena refrigeran modern ramah lingkungan"
+    ],
+    jawaban: 1,
+    pembahasan: "Pembuangan refrigeran ke udara dapat merusak lapisan ozon (terutama CFC/HCFC) dan berkontribusi pada pemanasan global (GWP). Hal ini dilarang oleh regulasi lingkungan."
+  },
+  {
+    id: 47,
+    soal: "Apa tujuan utama dilakukan 'pressure test' (uji tekanan) dengan nitrogen pada sistem refrigerasi?",
+    options: [
+      "Mengisi tekanan kerja sistem sebelum refrigeran dimasukkan",
+      "Memastikan tidak ada kebocoran pada pipa dan sambungan sebelum dioperasikan",
+      "Membersihkan kotoran di dalam pipa",
+      "Menguji kapasitas pendinginan sistem"
+    ],
+    jawaban: 1,
+    pembahasan: "Pressure test dilakukan untuk mendeteksi kebocoran pada seluruh jalur pipa dan sambungan sebelum sistem dioperasikan."
+  },
+  {
+    id: 48,
+    soal: "Pada unit AC inverter, komponen utama yang mengatur kecepatan kompresor adalah...",
+    options: [
+      "Thermostat bimetal",
+      "PCB inverter (Variable Frequency Drive)",
+      "Kapasitor start",
+      "Starting relay"
+    ],
+    jawaban: 1,
+    pembahasan: "PCB inverter menggunakan teknologi Variable Frequency Drive (VFD) untuk mengubah frekuensi listrik ke kompresor, sehingga kecepatan kompresor dapat diatur sesuai kebutuhan."
+  },
+  {
+    id: 49,
+    soal: "Apa yang dimaksud dengan 'subcooling' dalam sistem refrigerasi?",
+    options: [
+      "Proses pendinginan ruangan di bawah suhu normal",
+      "Pendinginan refrigeran cair di bawah suhu kondensasinya",
+      "Kondisi evaporator yang terlalu dingin",
+      "Pengisian refrigeran kurang dari kapasitas normal"
+    ],
+    jawaban: 1,
+    pembahasan: "Subcooling adalah proses pendinginan refrigeran cair di bawah titik kondensasinya, memastikan refrigeran 100% cair sebelum masuk pipa kapiler untuk efisiensi maksimal."
+  },
+  {
+    id: 50,
+    soal: "Dokumen apa yang harus dilengkapi setelah menyelesaikan pekerjaan servis refrigerasi?",
+    options: [
+      "Hanya nota pembayaran",
+      "Laporan servis yang mencakup jenis pekerjaan, komponen yang diganti, dan jumlah refrigeran yang digunakan",
+      "Tidak perlu dokumen apapun",
+      "Hanya foto unit yang telah diperbaiki"
+    ],
+    jawaban: 1,
+    pembahasan: "Laporan servis yang lengkap penting untuk: garansi pekerjaan, traceability refrigeran (kewajiban regulasi), dan referensi perawatan berikutnya."
+  },
+  {
+    id: 51,
+    soal: "Apa langkah pertama yang harus dilakukan teknisi ketika tiba di lokasi untuk melakukan servis AC?",
+    options: [
+      "Langsung membuka panel unit dan memeriksa komponen",
+      "Matikan unit, lakukan pemeriksaan visual, tanya keluhan pelanggan, baru diagnosis sistematis",
+      "Langsung mengisi refrigeran tanpa diagnosis",
+      "Ganti semua komponen yang dicurigai rusak"
+    ],
+    jawaban: 1,
+    pembahasan: "Prosedur standar: matikan unit → tanya keluhan → pemeriksaan visual → diagnosis sistematis menggunakan alat ukur. Jangan langsung ganti komponen tanpa diagnosis."
+  }
+];
+</script>
+<script>
+// ─── STATE ───────────────────────────────────────────
+let currentMateri = null;   // 'hvac' | 'refrigerasi'
+let quizQuestions = [];     // 30 shuffled questions (with shuffled options)
+let currentIndex  = 0;
+let userAnswers   = [];     // [{chosen: optionIdx, correct: bool}]
+let answered      = false;
+let timerInterval = null;
+let timeLeft      = 45 * 60; // 45 minutes in seconds
+let timeUsed      = 0;
+
+// ─── UTILS ───────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ─── START QUIZ ───────────────────────────────────────
+function startQuiz(materi) {
+  currentMateri = materi;
+  const pool = materi === 'hvac' ? soalHVAC : soalRefrigerasi;
+
+  // Pick 30 random questions
+  const selected = shuffle(pool).slice(0, 30);
+
+  // Shuffle options in each question, track correct answer index
+  quizQuestions = selected.map(q => {
+    const indices = [0, 1, 2, 3];
+    const shuffled = shuffle(indices);
+    const newCorrectIdx = shuffled.indexOf(q.jawaban);
+    return {
+      soal: q.soal,
+      options: shuffled.map(i => q.options[i]),
+      jawaban: newCorrectIdx,
+      pembahasan: q.pembahasan
+    };
+  });
+
+  currentIndex = 0;
+  userAnswers  = [];
+  answered     = false;
+  timeLeft     = 45 * 60;
+  timeUsed     = 0;
+
+  document.getElementById('quiz-subject-label').textContent =
+    materi === 'hvac' ? '🌬️ Mekanik HVAC' : '🧊 Teknisi Refrigerasi Domestik';
+
+  showPage('page-quiz');
+  startTimer();
+  renderQuestion();
+}
+
+// ─── TIMER ────────────────────────────────────────────
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timeUsed++;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const str = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timer-display').textContent = str;
+  const box = document.getElementById('timer-box');
+  box.classList.toggle('warning', timeLeft <= 300);
+}
+
+// ─── RENDER QUESTION ─────────────────────────────────
+function renderQuestion() {
+  const q = quizQuestions[currentIndex];
+  answered = false;
+
+  document.getElementById('q-number').textContent = `SOAL ${String(currentIndex+1).padStart(2,'0')}`;
+  document.getElementById('q-text').textContent = q.soal;
+  document.getElementById('quiz-progress-text').textContent = `Soal ${currentIndex+1} dari ${quizQuestions.length}`;
+  document.getElementById('progress-bar').style.width = `${(currentIndex / quizQuestions.length) * 100}%`;
+  document.getElementById('pembahasan-box').classList.remove('visible');
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('next-btn').disabled = true;
+
+  const labels = ['A', 'B', 'C', 'D'];
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  container.classList.add('slide-in');
+  setTimeout(() => container.classList.remove('slide-in'), 400);
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="opt-letter">${labels[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+}
+
+// ─── SELECT ANSWER ────────────────────────────────────
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = quizQuestions[currentIndex];
+  const isCorrect = idx === q.jawaban;
+  userAnswers.push({ chosen: idx, correct: isCorrect, question: q });
+
+  const btns = document.querySelectorAll('.option');
+  btns.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === q.jawaban) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+  });
+  if (idx !== q.jawaban) btns[idx].classList.add('wrong');
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.textContent = isCorrect ? '✅ Jawaban Benar!' : '❌ Jawaban Salah';
+  fb.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'wrong');
+
+  document.getElementById('pembahasan-text').textContent = q.pembahasan;
+  document.getElementById('pembahasan-box').classList.add('visible');
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('next-btn').textContent =
+    currentIndex + 1 >= quizQuestions.length ? '📊 Lihat Hasil' : 'Lanjut →';
+}
+
+// ─── NEXT QUESTION ────────────────────────────────────
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= quizQuestions.length) {
+    finishQuiz(false);
+  } else {
+    renderQuestion();
+  }
+}
+
+// ─── FINISH ───────────────────────────────────────────
+function finishQuiz(timeout) {
+  clearInterval(timerInterval);
+  if (timeout) {
+    // auto-fill remaining
+    for (let i = userAnswers.length; i < quizQuestions.length; i++) {
+      userAnswers.push({ chosen: -1, correct: false, question: quizQuestions[i] });
+    }
+  }
+
+  const benar = userAnswers.filter(a => a.correct).length;
+  const total  = quizQuestions.length;
+  const pct    = Math.round((benar / total) * 100);
+  const nilai  = Math.round((benar / total) * 100);
+
+  // Status
+  let emoji, statusClass, statusText;
+  if (pct >= 80) { emoji = '🏆'; statusClass = 'lulus'; statusText = 'LULUS — KOMPETEN'; }
+  else if (pct >= 70) { emoji = '✅'; statusClass = 'lulus'; statusText = 'LULUS — KOMPETEN'; }
+  else if (pct >= 50) { emoji = '📚'; statusClass = 'belum'; statusText = 'BELUM KOMPETEN'; }
+  else               { emoji = '💪'; statusClass = 'gagal'; statusText = 'PERLU LATIHAN LEBIH'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-grade').textContent = nilai;
+  document.getElementById('result-grade').className = 'result-grade ' + statusClass;
+  document.getElementById('result-label').textContent = '/ 100 — nilai akhir';
+  const statusEl = document.getElementById('result-status');
+  statusEl.textContent = statusText;
+  statusEl.className = 'result-status ' + statusClass;
+  document.getElementById('result-materi-label').textContent =
+    currentMateri === 'hvac' ? 'Uji Kompetensi Mekanik HVAC' : 'Uji Kompetensi Teknisi Refrigerasi Domestik';
+
+  document.getElementById('res-benar').textContent = benar;
+  document.getElementById('res-salah').textContent = total - benar;
+  const mu = Math.floor(timeUsed / 60);
+  const su = timeUsed % 60;
+  document.getElementById('res-waktu').textContent = `${String(mu).padStart(2,'0')}:${String(su).padStart(2,'0')}`;
+
+  // Ring animation
+  const ring = document.getElementById('ring-fill');
+  const circumference = 326.73;
+  const offset = circumference - (pct / 100) * circumference;
+  ring.style.stroke = pct >= 70 ? 'var(--green)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
+  setTimeout(() => { ring.style.strokeDashoffset = offset; }, 100);
+  document.getElementById('ring-pct').textContent = pct + '%';
+
+  // Build review
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  const labels = ['A','B','C','D'];
+
+  userAnswers.forEach((ua, i) => {
+    const q = ua.question;
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ua.correct ? 'correct' : 'wrong');
+    const yourAns = ua.chosen >= 0 ? labels[ua.chosen] + '. ' + q.options[ua.chosen] : '(tidak dijawab)';
+    const correctAns = labels[q.jawaban] + '. ' + q.options[q.jawaban];
+    div.innerHTML = `
+      <div class="review-badge">${i+1}</div>
+      <div class="review-content">
+        <div class="review-q">${q.soal}</div>
+        <div class="review-answers">
+          ${!ua.correct ? `<div class="review-ans your">❌ Jawaban Anda: ${yourAns}</div>` : ''}
+          <div class="review-ans correct-ans">✅ Jawaban Benar: ${correctAns}</div>
+        </div>
+        <div class="review-exp">💡 ${q.pembahasan}</div>
+      </div>`;
+    reviewList.appendChild(div);
+  });
+
+  showPage('page-result');
+  if (pct >= 70) spawnConfetti();
+}
+
+// ─── CONFETTI ─────────────────────────────────────────
+function spawnConfetti() {
+  const colors = ['#00c6ff','#0072ff','#a78bfa','#10b981','#f59e0b','#ec4899'];
+  const wrap = document.createElement('div');
+  wrap.className = 'confetti';
+  document.body.appendChild(wrap);
+  for (let i = 0; i < 80; i++) {
+    const cf = document.createElement('div');
+    cf.className = 'cf';
+    cf.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:${Math.random()*1.5}s;
+      width:${6+Math.random()*6}px;
+      height:${6+Math.random()*6}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    wrap.appendChild(cf);
+  }
+  setTimeout(() => wrap.remove(), 6000);
+}
+
+// ─── NAVIGATION ───────────────────────────────────────
+function confirmBack() {
+  if (confirm('Keluar dari ujian? Progres akan hilang.')) {
+    clearInterval(timerInterval);
+    goHome();
+  }
+}
+function goHome() { showPage('page-home'); }
+function retryQuiz() { startQuiz(currentMateri); }
+</script>
+</body>
+</html>
